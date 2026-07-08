@@ -165,7 +165,7 @@ Replace these placeholders with screenshots from your own project run:
 
 ## Project Documentation
 
-Additional project instructions, terms, and notes:
+Additional project instructions, terms, and notes::
 
 [docs/index.md](docs/index.md)
 
