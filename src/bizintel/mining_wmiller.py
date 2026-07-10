@@ -121,7 +121,7 @@ def plot_price_distribution(df_products: pd.DataFrame) -> None:
     # To find color strings that work in matplotlib,
     # see https://matplotlib.org/stable/gallery/color/named_colors.html
 
-    ax.hist(prices.dropna(), bins=10, color="darkorange", edgecolor="grey")
+    ax.hist(prices.dropna(), bins=10, color="seagreen", edgecolor="grey")
 
     # Set the title for the chart
     # And remind users to close the chart window to continue the workflow
