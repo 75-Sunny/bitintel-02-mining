@@ -6,173 +6,97 @@
 
 > Professional Python project: mining and exploring smart sales data.
 
-## Project Description
+## Phase 4. Technical Modification
 
-This project focuses on reading raw business data into pandas DataFrames
-for exploration and analysis.
+Describe your small technical modification to the example project.
 
-We work with a realistic smart sales dataset containing
-customers, products, and sales records.
+Include:
 
-We learn to:
+- I changed the color of the graph to for Product Price Distribution to display Orange
+- I chose this because it was an easy technical change and I wanted to spend more time on Phase
+- I ran the code and it showed orange for the Product Price Distribution chart - I then change to green as orane was very bold color
 
-- read raw CSV files into reusable pandas DataFrames
-- inspect distributions of customers, products, and sales
-- identify data quality issues that will need cleaning
-- visualize price distributions and sales trends over time
-- add reusable inspection and quality-check functions to the BI pipeline
 
-## Working Files
 
-You'll work with these areas:
 
-- **data/raw** - raw smart sales CSV files (customers, products, sales)
-- **docs/** - project narrative and documentation
-- **src/bizintel/** - the app is an example; run only (no need to modify)
-- **pyproject.toml** - update authorship & links
-- **zensical.toml** - update authorship & links
 
-## Instructions (pro-analytics-02)
+## Phase 5. Custom Project
 
-Follow the
-[step-by-step workflow guide](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
-to complete:
+Project Enhancement: Fiscal Quarter Sales Trend
+Overview
+This project extends the original business intelligence application by adding a new sales trend visualization based on fiscal quarters. Rather than replacing the existing monthly sales trend, a new chart was added to provide an additional business perspective while preserving all original functionality.
 
-1. Phase 1. **Start & Run**
-2. Phase 2. **Change Authorship**
-3. Phase 3. **Read & Understand**
-4. Phase 4. **Modify**
-5. Phase 5. **Apply**
+Business Problem
+The original application displayed total sales by month. While monthly trends are useful for operational analysis, managers and executives often review performance by fiscal quarter to support budgeting, forecasting, and strategic planning.
+Solution
+A new function, plot_sales_by_fiscal_quarter(), was created to calculate and visualize total sales by fiscal quarter using a June through May fiscal year.
 
-## Challenges
+The enhancement includes:
+•	Creating a copy of the sales DataFrame to preserve the original data.
+•	Converting SaleDate to a datetime data type.
+•	Converting SaleAmount to a numeric data type.
+•	Extracting the month from each sales transaction.
+•	Mapping each month to the appropriate fiscal quarter using the following business rules:
+  Q1: June, July, August
+ 	Q2: September, October, November
+ 	Q3: December, January, February
+  Q4: March, April, May
+•	Grouping sales by fiscal quarter.
+•	Calculating total sales for each quarter.
+•	Creating a new line chart titled "Total Sales by Fiscal Quarter."
+•	Updating the main() function to execute the new visualization while preserving the original monthly sales chart.
 
-Challenges are expected.
-Sometimes instructions may not quite match your operating system.
-When issues occur, share screenshots, error messages, and details about what you tried.
-Working through issues is part of implementing professional projects.
+Technical Skills Demonstrated
+•	Data transformation using pandasDate and time manipulation
+•	Creating derived data columns
+•	Grouping and aggregating data with groupby()
+•	Developing reusable Python functions
+•	Extending an existing analytics application without modifying original functionality
 
-## Success
+Business Value
+This enhancement provides an executive-level view of sales performance using a fiscal calendar while retaining the original monthly analysis. Users can now evaluate both detailed monthly trends and higher-level quarterly performance from the same dataset, supporting more effective business reporting and decision-making.
 
-After completing Phase 1. **Start & Run**,
-you'll have your own GitHub project,
-and running the example module will print out:
 
-```shell
-========================
-Executed successfully!
-========================
-```
+### Basis and Data
 
-A new file `project.log` will appear in the root project folder.
+Describe the raw data you worked with.
 
-## Command Reference
+Include:
 
-<details>
-<summary>Show command reference</summary>
+- The three smart sales data files and what each contains
+- Any data quality issues you observed during loading
+- Any important limitations or assumptions about the raw data
 
-### In a machine terminal (open in your `Repos` folder)
+### Mining Approach
 
-After you get a copy of this repo in your own GitHub account,
-open a machine terminal in your `Repos` folder:
+Describe how you explored and visualized the data.
 
-```shell
-# Replace username with YOUR GitHub username.
-git clone https://github.com/75-Sunny/bintel-02-mining
+Include:
 
-cd bintel-02-mining
-code .
-```
+- Which DataFrames you loaded and inspected
+- What changes you made to make the example charts more effective
+- What distributions or trends you chose to visualize and why
+- What additional chart or analysis you added beyond the example
 
-### In a VS Code terminal
+### Findings
 
-These are listed for convenience.
-For best results, follow the detailed instructions in
-[pro-analytics-02 guide](https://denisecase.github.io/pro-analytics-02/).
+Describe what you discovered about the smart sales data.
 
-```shell
-uv self update
-uv python pin 3.14
-uv lock --upgrade
-uv sync --extra dev --extra docs --upgrade
+Include:
 
-uvx pre-commit install
-uvx pre-commit autoupdate
+- What the data reveals about customers, products, and sales
+- What data quality issues are present and how serious they are
+- What questions your exploration raised for later modules
 
-git add -A
-uvx pre-commit run --all-files
-# repeat if changes were made
-uvx pre-commit run --all-files
+### Summary
 
-# run the example module
-uv run python -m bizintel.mining_case
+Summarize your custom data mining work.
 
-# run common chores
-uv run ruff format .
-uv run ruff check . --fix
-uv run python -m pyright
-uv run python -m pytest
-uv run python -m zensical build
+Include:
 
-# save progress
-git add -A
-git commit -m "update"
-git push -u origin main
-```
+- What you implemented beyond the example
+- What results or insights you produced
+- What you learned
+- What kinds of real business problems this approach could help answer
 
-</details>
-
-## Notes
-
-- Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.
-- Use `CTRL+f` to find (and replace) text within a file.
-- You do not need to add to or modify `tests/`. They are provided for example only.
-- Many files are silent helpers. Explore as you like, but nothing is required.
-- You do NOT need to understand everything; understanding builds naturally over time.
-
-## Troubleshooting >>>
-
-If you see something like this in your terminal: `>>>` or `...`
-You accidentally started Python interactive mode.
-It happens.
-Press `Ctrl+c` (both keys together) or `Ctrl+Z` then `Enter` on Windows.
-
-## Example Output (Remove this Section after You Verify)
-
-```shell
-| INFO | ML | ========================
-| INFO | ML | Executed successfully!
-| INFO | ML | ========================
-```
-
-## Findings and Visuals
-
-Take screenshots of your charts and provide them here with a discussion.
-In Markdown, display a figure using:
-an exclamation mark immediately followed by square brackets containing a useful caption
-immediately followed by parentheses containing the relative path to your figure.
-
-In your custom project:
-
-- your figures and narrative should reflect your work
-- this `README.md` should include your commands, process, and visuals
-- `docs/index.md` should include your narrative
-
-Replace these placeholders with screenshots from your own project run:
-
-![Total Sales by Region](./docs/images/Figure_1.png)
-
-![Total Sales by Product Category](./docs/images/Figure_2.png)
-
-## Project Documentation
-
-Additional project instructions, terms, and notes::
-
-[docs/index.md](docs/index.md)
-
-## Citation
-
-[CITATION.cff](./CITATION.cff)
-
-## License
-
-[MIT](./LICENSE)
+Display at least one chart or screenshot showing your work.
