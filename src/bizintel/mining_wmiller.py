@@ -206,7 +206,72 @@ def plot_sales_trend(df_sales: pd.DataFrame) -> None:
     LOG.info("Sales trend chart created")
 
 
-# === Section 2.3 DEFINE A SUMMARIZE FUNCTION ===
+# === Section 2.4 Fiscal Quarter Sales Trend ===
+def plot_sales_by_fiscal_quarter(df_sales: pd.DataFrame) -> None:
+    """Plot total sales amount by fiscal quarter.
+
+    WHY:
+    Executive leadership often reviews sales by fiscal quarter rather than
+    by individual month. This chart summarizes total sales using a
+    June through May fiscal year.
+
+    Args:
+        df_sales: Sales DataFrame with SaleDate and SaleAmount columns.
+
+    Returns:
+        None
+    """
+    LOG.info("Plotting sales trend by fiscal quarter")
+
+    # Make a copy to avoid modifying the original DataFrame
+    df = df_sales.copy()
+
+    # Convert SaleDate to datetime
+    df["SaleDate"] = pd.to_datetime(df["SaleDate"], errors="coerce")
+
+    # Convert SaleAmount to numeric
+    df["SaleAmount"] = pd.to_numeric(df["SaleAmount"], errors="coerce")
+
+    # Extract the month number (1-12)
+    df["Month"] = df["SaleDate"].dt.month
+
+    # Determine the fiscal quarter based on the month
+    def get_fiscal_quarter(month):
+        if month in [6, 7, 8]:
+            return "Q1"
+        elif month in [9, 10, 11]:
+            return "Q2"
+        elif month in [12, 1, 2]:
+            return "Q3"
+        else:
+            return "Q4"
+
+    # Create the FiscalQuarter column
+    df["FiscalQuarter"] = df["Month"].apply(get_fiscal_quarter)
+
+    # Group by FiscalQuarter and sum the SaleAmount
+    grouped: pd.Series = pd.Series(df.groupby("FiscalQuarter")["SaleAmount"].sum())
+
+    # Convert back to a DataFrame
+    df_trend: pd.DataFrame = grouped.reset_index()
+
+    # Ensure FiscalQuarter is treated as text
+    df_trend["FiscalQuarter"] = df_trend["FiscalQuarter"].astype(str)
+
+    # Plot the fiscal quarter sales trend
+    plot_line(
+        df=df_trend,
+        x="FiscalQuarter",
+        y="SaleAmount",
+        title="Total Sales by Fiscal Quarter",
+        xlabel="Fiscal Quarter",
+        ylabel="Total Sales Amount ($)",
+    )
+
+    LOG.info("Fiscal quarter sales trend chart created")
+
+
+# === Section 2.4 DEFINE A SUMMARIZE FUNCTION ===
 
 # Define a reusable function that takes all 3 DataFrames
 # and logs a summary with analyst notes.
@@ -301,6 +366,9 @@ def main() -> None:
 
     LOG.info("CALL a function to plot sales trend over time........")
     plot_sales_trend(df_sales)
+
+    LOG.info("CALL a function to plot sales by fiscal quarter........")
+    plot_sales_by_fiscal_quarter(df_sales)
 
     LOG.info("CALL a function to summarize the datasets........")
     summarize(df_customers, df_products, df_sales)
